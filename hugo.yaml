@@ -6,17 +6,9 @@ enableRobotsTXT: true
 
 params:
   env: production
-  description: "Personal site of Shouming Li, an Android developer building apps around natural sounds and soundscapes."
+  description: "Personal site of Shouming Li, an Android developer building calm apps around natural sounds and soundscapes."
   author: Shouming Li
   defaultTheme: auto
-
-  homeInfoParams:
-    Title: "Hi, I'm Shouming Li"
-    Content: >-
-      Android developer building apps around natural sounds and soundscapes.
-      Find me on GitHub at [lism](https://github.com/lism), on X at
-      [@avmuser](https://x.com/avmuser), or by email at
-      [cn.lism@gmail.com](mailto:cn.lism@gmail.com).
 
   socialIcons:
     - name: github
@@ -26,19 +18,14 @@ params:
     - name: email
       url: mailto:cn.lism@gmail.com
 
-  apps:
-    - name: Natural Sounds
-      url: /apps/natural-sounds/
-      description: "An Android app for natural sounds and white noise, with offline caching and a mixer."
-    - name: World Soundscape
-      url: /apps/world-soundscape/
-      description: "An Android ambient radio and mixer built around field recordings from around the world. In development."
-
 menu:
   main:
     - name: Home
       url: /
       weight: 10
-    - name: Apps
-      url: /apps/
+    - name: About
+      url: "/#about"
       weight: 20
+    - name: Connect
+      url: "/#connect"
+      weight: 30

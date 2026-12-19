@@ -1,47 +1,538 @@
-/* Home page app cards */
-.home-apps {
-  margin: 2rem 0 1rem;
+/* ==========================================================================
+   Home page — personal landing.
+   Everything is scoped under .home-landing, so other pages (e.g. /apps/)
+   keep PaperMod's default styling untouched.
+   ========================================================================== */
+
+.home-landing {
+  --home-accent: #0f766e;
+  --home-accent-strong: #115e59;
+  --home-accent-soft: rgba(15, 118, 110, 0.1);
+  --home-accent-ring: rgba(15, 118, 110, 0.3);
+  --home-card-border: rgb(228, 231, 235);
+  --home-card-shadow: 0 1px 2px rgba(15, 23, 42, 0.04), 0 14px 30px -22px rgba(15, 23, 42, 0.3);
+  --home-hero-shadow: 0 24px 48px -28px rgba(8, 14, 22, 0.55);
+  --home-ease: cubic-bezier(0.22, 0.61, 0.36, 1);
+  padding-bottom: 8px;
 }
 
-.home-apps-title {
-  font-size: 1.35rem;
-  margin-bottom: 1rem;
+.dark .home-landing {
+  --home-accent: #5eead4;
+  --home-accent-strong: #99f6e4;
+  --home-accent-soft: rgba(45, 212, 191, 0.12);
+  --home-accent-ring: rgba(45, 212, 191, 0.34);
+  --home-card-border: rgb(58, 60, 66);
+  --home-card-shadow: 0 1px 2px rgba(0, 0, 0, 0.35), 0 16px 34px -24px rgba(0, 0, 0, 0.7);
+  --home-hero-shadow: 0 24px 50px -26px rgba(0, 0, 0, 0.75);
 }
 
-.home-apps-grid {
+/* --------------------------------------------------------------------------
+   Hero
+   -------------------------------------------------------------------------- */
+
+.home-hero {
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  min-height: 430px;
+  margin: 0 calc(var(--gap) * -1);
+  padding: 46px calc(var(--gap) + 22px);
+  border-radius: 22px;
+  color: #fff;
+  background-color: #12202b;
+  background-image:
+    linear-gradient(100deg, rgba(7, 15, 24, 0.8) 0%, rgba(7, 15, 24, 0.56) 46%, rgba(7, 15, 24, 0.2) 100%),
+    linear-gradient(180deg, rgba(7, 15, 24, 0.32) 0%, rgba(7, 15, 24, 0.22) 48%, rgba(7, 15, 24, 0.74) 100%),
+    url("/images/background.jpg");
+  background-size: cover;
+  background-position: center 42%;
+  background-repeat: no-repeat;
+  box-shadow: var(--home-hero-shadow);
+}
+
+.home-hero-inner {
+  position: relative;
+  z-index: 1;
+  max-width: 520px;
+}
+
+.home-hero-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 62px;
+  height: 62px;
+  margin-bottom: 20px;
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.14);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.25);
+  outline: 1px solid rgba(255, 255, 255, 0.14);
+  outline-offset: 6px;
+  color: #fff;
+  font-size: 21px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  line-height: 1;
+}
+
+.home-landing .home-hero-title {
+  margin: 0;
+  color: #fff;
+  font-size: clamp(38px, 6vw, 54px);
+  font-weight: 700;
+  line-height: 1.08;
+  letter-spacing: -0.025em;
+  text-shadow: 0 2px 18px rgba(0, 0, 0, 0.25);
+}
+
+.home-hero-role {
+  margin: 14px 0 0;
+  color: rgba(255, 255, 255, 0.92);
+  font-size: 18px;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  line-height: 1.45;
+}
+
+.home-hero-lead {
+  margin: 8px 0 0;
+  max-width: 430px;
+  color: rgba(255, 255, 255, 0.82);
+  font-size: 16px;
+  line-height: 1.6;
+}
+
+.home-hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 26px;
+}
+
+.home-landing .home-hero-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 15px;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.12);
+  color: #fff;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.4;
+  text-decoration: none;
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+  transition: background-color 0.18s var(--home-ease), border-color 0.18s var(--home-ease), transform 0.18s var(--home-ease);
+}
+
+.home-landing .home-hero-btn:hover {
+  background: rgba(255, 255, 255, 0.24);
+  border-color: rgba(255, 255, 255, 0.6);
+  color: #fff;
+  transform: translateY(-1px);
+}
+
+.home-hero-btn svg {
+  flex: none;
+  width: 17px;
+  height: 17px;
+}
+
+.home-hero-handle {
+  color: rgba(255, 255, 255, 0.72);
+  font-weight: 400;
+}
+
+.home-hero-wave {
+  position: absolute;
+  right: 30px;
+  bottom: 26px;
+  z-index: 0;
+  width: 190px;
+  color: #fff;
+  opacity: 0.32;
+  pointer-events: none;
+}
+
+/* --------------------------------------------------------------------------
+   Sections
+   -------------------------------------------------------------------------- */
+
+.home-section {
+  margin-top: 60px;
+  scroll-margin-top: 16px;
+}
+
+.home-section-head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+.home-section-head::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  margin-left: 6px;
+  background: var(--home-card-border);
+}
+
+.home-section-num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 34px;
+  height: 24px;
+  padding: 0 8px;
+  border-radius: 999px;
+  background: var(--home-accent-soft);
+  color: var(--home-accent);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  line-height: 1;
+}
+
+.home-landing .home-section-title {
+  margin: 0;
+  color: var(--primary);
+  font-size: 28px;
+  font-weight: 700;
+  letter-spacing: -0.015em;
+  line-height: 1.2;
+}
+
+.home-section-intro {
+  margin: -6px 0 18px;
+  color: var(--secondary);
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+/* --------------------------------------------------------------------------
+   About
+   -------------------------------------------------------------------------- */
+
+.home-about {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-  gap: 1rem;
+  grid-template-columns: minmax(0, 1.45fr) minmax(210px, 0.85fr);
+  gap: 28px;
+  align-items: start;
 }
 
-.home-app-card {
-  display: block;
-  padding: 1.1rem 1.2rem;
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
+.home-about-copy p {
+  margin: 0 0 14px;
+  color: var(--content);
+  font-size: 16.5px;
+  line-height: 1.75;
+}
+
+.home-about-copy p:last-child {
+  margin-bottom: 0;
+}
+
+.home-facts {
+  margin: 0;
+  padding: 6px 20px;
+  border: 1px solid var(--home-card-border);
+  border-left: 3px solid var(--home-accent);
+  border-radius: 14px;
   background: var(--entry);
+  box-shadow: var(--home-card-shadow);
+}
+
+.home-fact {
+  padding: 12px 0;
+}
+
+.home-fact + .home-fact {
+  border-top: 1px solid var(--home-card-border);
+}
+
+.home-fact dt {
+  margin: 0;
+  color: var(--secondary);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  line-height: 1.4;
+}
+
+.home-fact dd {
+  margin: 2px 0 0;
+  color: var(--primary);
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.45;
+}
+
+/* --------------------------------------------------------------------------
+   What I work on
+   -------------------------------------------------------------------------- */
+
+.home-focus-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.home-focus-card {
+  padding: 22px 22px 24px;
+  border: 1px solid var(--home-card-border);
+  border-radius: 16px;
+  background: var(--entry);
+  box-shadow: var(--home-card-shadow);
+}
+
+.home-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 42px;
+  height: 42px;
+  border-radius: 12px;
+  background: var(--home-accent-soft);
+  color: var(--home-accent);
+}
+
+.home-icon svg {
+  width: 22px;
+  height: 22px;
+}
+
+.home-landing .home-focus-card h3 {
+  margin: 16px 0 6px;
+  color: var(--primary);
+  font-size: 17px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  line-height: 1.35;
+}
+
+.home-focus-card p {
+  margin: 0;
+  color: var(--secondary);
+  font-size: 15px;
+  line-height: 1.65;
+}
+
+/* --------------------------------------------------------------------------
+   Find me online
+   -------------------------------------------------------------------------- */
+
+.home-connect-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 16px;
+}
+
+.home-landing .home-connect-card {
+  display: flex;
+  flex-direction: column;
+  padding: 20px;
+  border: 1px solid var(--home-card-border);
+  border-radius: 16px;
+  background: var(--entry);
+  box-shadow: var(--home-card-shadow);
   color: var(--primary);
   text-decoration: none;
-  transition: transform 0.15s ease, border-color 0.15s ease;
+  transition: transform 0.2s var(--home-ease), border-color 0.2s var(--home-ease), box-shadow 0.2s var(--home-ease);
 }
 
-.home-app-card:hover {
-  transform: translateY(-2px);
-  border-color: var(--primary);
+.home-landing .home-connect-card:hover {
+  border-color: var(--home-accent);
+  color: var(--primary);
+  transform: translateY(-3px);
+  box-shadow: 0 18px 34px -22px var(--home-accent-ring);
 }
 
-.home-app-card h3 {
-  margin: 0 0 0.4rem;
-  font-size: 1.1rem;
+.home-connect-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  margin-bottom: 14px;
 }
 
-.home-app-card p {
-  margin: 0 0 0.7rem;
-  font-size: 0.95rem;
-  opacity: 0.85;
-}
-
-.home-app-more {
-  font-size: 0.9rem;
+.home-connect-arrow {
+  display: inline-flex;
   color: var(--secondary);
+  opacity: 0.75;
+  transition: transform 0.2s var(--home-ease), color 0.2s var(--home-ease), opacity 0.2s var(--home-ease);
+}
+
+.home-connect-arrow svg {
+  width: 18px;
+  height: 18px;
+}
+
+.home-connect-card:hover .home-connect-arrow {
+  color: var(--home-accent);
+  opacity: 1;
+  transform: translate(2px, -2px);
+}
+
+.home-connect-label {
+  color: var(--home-accent);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  line-height: 1.4;
+}
+
+.home-connect-handle {
+  margin-top: 2px;
+  color: var(--primary);
+  font-size: 16px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+
+.home-connect-desc {
+  margin-top: 8px;
+  color: var(--secondary);
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+/* --------------------------------------------------------------------------
+   Focus & motion preferences
+   -------------------------------------------------------------------------- */
+
+.home-landing a:focus-visible {
+  outline: 2px solid var(--home-accent);
+  outline-offset: 3px;
+}
+
+.home-landing .home-hero-btn:focus-visible {
+  outline-color: #fff;
+}
+
+/* Below the theme's 768px breakpoint --gap shrinks and the hero reaches
+   the viewport edges, so it should not keep rounded corners. */
+@media (max-width: 768px) {
+  .home-hero {
+    border-radius: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .home-landing *,
+  .home-landing *::before,
+  .home-landing *::after {
+    transition: none !important;
+  }
+
+  .home-landing .home-hero-btn:hover,
+  .home-landing .home-connect-card:hover,
+  .home-landing .home-connect-card:hover .home-connect-arrow {
+    transform: none;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   Small screens
+   -------------------------------------------------------------------------- */
+
+@media (max-width: 640px) {
+  .home-hero {
+    min-height: 0;
+    padding: 36px 22px 32px;
+    border-radius: 0;
+    background-image:
+      linear-gradient(180deg, rgba(7, 15, 24, 0.62) 0%, rgba(7, 15, 24, 0.56) 45%, rgba(7, 15, 24, 0.86) 100%),
+      url("/images/background.jpg");
+  }
+
+  .home-hero-badge {
+    width: 54px;
+    height: 54px;
+    margin-bottom: 16px;
+    font-size: 19px;
+  }
+
+  .home-landing .home-hero-title {
+    font-size: 38px;
+  }
+
+  .home-hero-role {
+    margin-top: 12px;
+    font-size: 16px;
+  }
+
+  .home-hero-lead {
+    font-size: 15px;
+  }
+
+  .home-hero-actions {
+    gap: 8px;
+    margin-top: 22px;
+  }
+
+  .home-landing .home-hero-btn {
+    padding: 8px 13px;
+    font-size: 13.5px;
+  }
+
+  .home-hero-wave {
+    display: none;
+  }
+
+  .home-section {
+    margin-top: 44px;
+  }
+
+  .home-section-head {
+    margin-bottom: 16px;
+  }
+
+  .home-section-head::after {
+    display: none;
+  }
+
+  .home-landing .home-section-title {
+    font-size: 24px;
+  }
+
+  .home-about {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+
+  .home-about-copy p {
+    font-size: 16px;
+  }
+
+  .home-focus-grid {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+
+  .home-focus-card {
+    padding: 20px;
+  }
+
+  .home-connect-grid {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+
+  .home-landing .home-connect-card {
+    padding: 18px;
+  }
+}
+
+@media (max-width: 380px) {
+  .home-landing .home-hero-btn {
+    flex: 1 1 100%;
+    justify-content: center;
+  }
 }
