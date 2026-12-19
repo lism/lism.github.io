@@ -1,0 +1,9 @@
+# Static files that must be published byte-for-byte (no line-ending conversion).
+static/natural-sounds/** -text
+static/privacy-policy.html -text
+static/terms-of-service.html -text
+static/app-ads.txt -text
+static/CNAME -text
+
+# Audio assets are binary.
+*.mp3 binary

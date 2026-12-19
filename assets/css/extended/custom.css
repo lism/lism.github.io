@@ -1,0 +1,47 @@
+/* Home page app cards */
+.home-apps {
+  margin: 2rem 0 1rem;
+}
+
+.home-apps-title {
+  font-size: 1.35rem;
+  margin-bottom: 1rem;
+}
+
+.home-apps-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 1rem;
+}
+
+.home-app-card {
+  display: block;
+  padding: 1.1rem 1.2rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--entry);
+  color: var(--primary);
+  text-decoration: none;
+  transition: transform 0.15s ease, border-color 0.15s ease;
+}
+
+.home-app-card:hover {
+  transform: translateY(-2px);
+  border-color: var(--primary);
+}
+
+.home-app-card h3 {
+  margin: 0 0 0.4rem;
+  font-size: 1.1rem;
+}
+
+.home-app-card p {
+  margin: 0 0 0.7rem;
+  font-size: 0.95rem;
+  opacity: 0.85;
+}
+
+.home-app-more {
+  font-size: 0.9rem;
+  color: var(--secondary);
+}

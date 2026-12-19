@@ -1,0 +1,20 @@
+{{- define "main" }}
+
+{{- partial "home_info.html" . }}
+
+{{- with site.Params.apps }}
+<section class="home-apps" aria-labelledby="home-apps-heading">
+  <h2 id="home-apps-heading" class="home-apps-title">Projects / Apps</h2>
+  <div class="home-apps-grid">
+    {{- range . }}
+    <a class="home-app-card" href="{{ .url | relURL }}">
+      <h3>{{ .name }}</h3>
+      <p>{{ .description }}</p>
+      <span class="home-app-more">View details &rarr;</span>
+    </a>
+    {{- end }}
+  </div>
+</section>
+{{- end }}
+
+{{- end }}
