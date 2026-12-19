@@ -14,8 +14,9 @@ params:
     Title: "Hi, I'm Shouming Li"
     Content: >-
       Android developer building apps around natural sounds and soundscapes.
-      Find me on [GitHub](https://github.com/lism), [X](https://x.com/avmuser),
-      or email [cn.lism@gmail.com](mailto:cn.lism@gmail.com).
+      Find me on GitHub at [lism](https://github.com/lism), on X at
+      [@avmuser](https://x.com/avmuser), or by email at
+      [cn.lism@gmail.com](mailto:cn.lism@gmail.com).
 
   socialIcons:
     - name: github
