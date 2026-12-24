@@ -62,7 +62,7 @@
       <li><code>INTERNET</code> — stream and download audio, show ads, process purchases, open catalogue and credit pages.</li>
       <li><code>ACCESS_NETWORK_STATE</code> — respect the “Wi-Fi only downloads” setting, show whether a download is waiting for an unmetered network, and let the ads SDK check connectivity.</li>
       <li><code>POST_NOTIFICATIONS</code> (Android 13+) — show playback controls in the notification shade and on the lock screen.</li>
-      <li><code>FOREGROUND_SERVICE</code> and <code>FOREGROUND_SERVICE_MEDIA_PLAYBACK</code> — keep audio playing in the background with a visible media notification.</li>
+      <li><code>FOREGROUND_SERVICE</code>, <code>FOREGROUND_SERVICE_MEDIA_PLAYBACK</code> and <code>FOREGROUND_SERVICE_DATA_SYNC</code> — keep audio playing in the background with a visible media notification, and show progress while offline downloads are running.</li>
       <li><code>WAKE_LOCK</code> — prevent the device from sleeping while audio is playing.</li>
       <li><code>com.google.android.gms.permission.AD_ID</code> and Android Privacy Sandbox ads permissions — used by the Google Mobile Ads SDK to request and measure ads; on Android 12+ you can manage or delete the advertising ID in system settings.</li>
       <li><code>com.android.vending.BILLING</code> — used only to offer the optional one-time Remove ads purchase through Google Play Billing.</li>
@@ -105,7 +105,7 @@
       <h2>网络访问</h2>
       <p>应用通过 HTTPS 访问 <code>https://lishouming.eu.org</code>（托管于 GitHub Pages）获取音频目录并流式播放/下载 MP3。托管服务提供商（GitHub, Inc.）可能像普通 Web 请求一样，在服务器日志中记录 IP 地址、User-Agent 和请求时间，用于提供文件和保护服务；我们不会将其与任何身份关联或用于画像。应用还会按上文所述连接 Google 服务器以展示广告/征求同意和处理 Google Play 结算。点击许可/来源/署名链接时会在浏览器中打开第三方站点，适用其各自的隐私政策。应用禁止明文 HTTP，仅使用 HTTPS。</p>
       <h2>权限说明</h2>
-      <p><code>INTERNET</code>（播放、下载、广告、购买）、<code>ACCESS_NETWORK_STATE</code>（仅 Wi‑Fi 下载判断与广告 SDK 联网检查）、<code>POST_NOTIFICATIONS</code>（媒体通知）、<code>FOREGROUND_SERVICE</code> / <code>FOREGROUND_SERVICE_MEDIA_PLAYBACK</code>（后台播放与通知）、<code>WAKE_LOCK</code>（播放时保持唤醒）、<code>com.google.android.gms.permission.AD_ID</code> 及 Android Privacy Sandbox 广告权限（Google Mobile Ads SDK 请求与衡量广告，Android 12+ 可在系统设置管理广告 ID）、<code>com.android.vending.BILLING</code>（仅用于一次性的「移除广告」购买）。应用不申请位置、相机、麦克风、联系人或存储权限。</p>
+      <p><code>INTERNET</code>（播放、下载、广告、购买）、<code>ACCESS_NETWORK_STATE</code>（仅 Wi‑Fi 下载判断与广告 SDK 联网检查）、<code>POST_NOTIFICATIONS</code>（媒体通知）、<code>FOREGROUND_SERVICE</code> / <code>FOREGROUND_SERVICE_MEDIA_PLAYBACK</code>（后台播放与通知）/ <code>FOREGROUND_SERVICE_DATA_SYNC</code>（离线下载时的前台进度通知）、<code>WAKE_LOCK</code>（播放时保持唤醒）、<code>com.google.android.gms.permission.AD_ID</code> 及 Android Privacy Sandbox 广告权限（Google Mobile Ads SDK 请求与衡量广告，Android 12+ 可在系统设置管理广告 ID）、<code>com.android.vending.BILLING</code>（仅用于一次性的「移除广告」购买）。应用不申请位置、相机、麦克风、联系人或存储权限。</p>
       <h2>儿童、安全与政策更新</h2>
       <p>本应用面向一般用户，并非专为儿童设计，我们不会有意收集儿童个人信息。应用通过 HTTPS 与 Google 服务器通信，且没有服务器端账号资料；本地数据保存在 Android 应用沙盒内。如未来版本新增账号、统计等功能，本政策会在发布前更新并修改“最后更新”日期。</p>
       <h2>联系方式</h2>
