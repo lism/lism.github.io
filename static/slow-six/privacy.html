@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>慢六秒 Slow Six — 隐私政策</title>
+<meta name="description" content="慢六秒（Slow Six）隐私政策：不收集个人身份信息，无账号，无广告，无第三方统计 SDK；曲库与音频从自有 CDN 在线加载，随机安装 UUID 仅用于短期播放授权与防滥用。">
+<style>
+  :root {
+    --cream: #F7F2E8; --cream2: #FFFCF7; --ink: #1E3A34; --ink2: #2F5A4E; --deep: #10231E;
+    --muted: #5B6F68; --mist: #C5D4CD; --gold: #F2BE88; --gold-deep: #B56A38;
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0; background: var(--cream); color: var(--ink);
+    font-family: "Noto Sans SC", "PingFang SC", "Microsoft YaHei", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    font-size: 16px; line-height: 1.85;
+  }
+  .hero { background: linear-gradient(155deg, #2F5A4E 0%, #1E3A34 48%, #10231E 100%); color: #F7F2E8; padding: 44px 22px 40px; }
+  .hero-inner { max-width: 760px; margin: 0 auto; display: flex; align-items: center; gap: 16px; }
+  .hero svg { flex: none; width: 54px; height: 54px; }
+  .hero .name { font-family: "Noto Serif SC", "Songti SC", "SimSun", serif; font-size: 26px; font-weight: 700; letter-spacing: 2px; line-height: 1.2; }
+  .hero .latin { margin-top: 3px; font-family: Georgia, "Times New Roman", serif; font-size: 11px; letter-spacing: 4px; color: var(--gold); }
+  .hero .lang { margin-left: auto; font-size: 13px; color: var(--gold); text-decoration: none; border: 1px solid rgba(242, 190, 136,.45); border-radius: 999px; padding: 6px 14px; white-space: nowrap; }
+  main { max-width: 760px; margin: 0 auto; padding: 34px 22px 56px; }
+  h1 { font-family: "Noto Serif SC", "Songti SC", "SimSun", serif; font-size: 30px; line-height: 1.35; margin: 0 0 6px; letter-spacing: 1px; }
+  .meta { color: var(--muted); font-size: 14px; margin: 0 0 26px; }
+  .lead {
+    background: var(--cream2); border: 1px solid rgba(30, 58, 52,.1); border-left: 4px solid var(--gold);
+    border-radius: 10px; padding: 16px 18px; margin: 0 0 28px; font-size: 15.5px;
+  }
+  h2 { font-family: "Noto Serif SC", "Songti SC", "SimSun", serif; font-size: 20px; margin: 32px 0 10px; letter-spacing: .5px; }
+  p { margin: 0 0 12px; }
+  ul { margin: 0 0 12px; padding-left: 22px; }
+  li { margin: 4px 0; }
+  code { font-family: Consolas, Menlo, monospace; font-size: 14px; background: rgba(30, 58, 52,.07); padding: 1px 6px; border-radius: 5px; }
+  table { width: 100%; border-collapse: collapse; margin: 8px 0 14px; font-size: 15px; }
+  th, td { text-align: left; vertical-align: top; padding: 9px 10px; border-bottom: 1px solid rgba(30, 58, 52,.1); }
+  th { width: 36%; font-weight: 600; color: var(--ink2); }
+  a { color: var(--gold-deep); }
+  .contact { background: var(--cream2); border: 1px solid rgba(30, 58, 52,.1); border-radius: 12px; padding: 16px 18px; margin-top: 12px; }
+  footer { margin-top: 40px; padding-top: 18px; border-top: 1px solid rgba(30, 58, 52,.12); color: var(--muted); font-size: 13.5px; display: flex; flex-wrap: wrap; gap: 8px 18px; align-items: center; }
+  footer a { color: var(--muted); }
+  @media (max-width: 520px) {
+    .hero { padding: 34px 18px 30px; } main { padding: 26px 18px 44px; }
+    h1 { font-size: 25px; } th { width: 42%; }
+  }
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="hero-inner">
+    <svg viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <circle cx="16" cy="16" r="14" fill="none" stroke="#F7F2E8" stroke-opacity="0.45" stroke-width="1.3"/>
+      <path d="M20.5 7.5a9.6 9.6 0 1 0 4.2 12.6A8 8 0 0 1 20.5 7.5z" fill="#F2BE88"/>
+    </svg>
+    <div>
+      <div class="name">慢六秒</div>
+      <div class="latin">SLOW SIX</div>
+    </div>
+    <a class="lang" href="privacy-en.html" hreflang="en">English</a>
+  </div>
+</header>
+
+<main>
+  <h1>隐私政策</h1>
+  <p class="meta">生效日期：2026 年 12 月 31 日 · 适用应用：慢六秒（Slow Six，包名 <code>com.man6miao.app</code>）· 开发者：MG Tech</p>
+
+  <p class="lead">简单说：慢六秒不需要注册或登录，不收集你的姓名、邮箱、联系方式等个人身份信息，没有广告，也没有接入第三方统计分析或崩溃上报 SDK。当前版本的 30 首曲目都从我们的音频 CDN 在线加载，曲库目录会优先从 CDN 拉取（并以内置初始目录和本地缓存兜底），播放过的音频会缓存在本机，也可以主动下载离线听；为了换取短期播放令牌并防止滥用，应用首次启动时会随机生成一个安装 UUID，并在向 CDN 请求播放授权与音频时发送。它不是设备或硬件标识，也不与你的身份或购买绑定，卸载重装后会更换。你的收藏、最近播放、试听记录和设置只保存在你自己的设备上。购买由 Google Play 处理，应用不接触你的支付信息。详见第 5 节。</p>
+
+  <h2>1. 我们是谁</h2>
+  <p>慢六秒（英文名 Slow Six，以下简称“本应用”）由 MG Tech（以下简称“我们”）开发并发布。本政策说明本应用如何处理与你有关的信息。如对本政策有任何疑问，请通过文末方式联系我们。</p>
+
+  <h2>2. 本应用不收集的信息</h2>
+  <p>本应用没有账号系统，也不需要你提供姓名、手机号、邮箱、通讯录、位置、照片、麦克风或相机权限。我们不使用广告标识符，不收集用于广告或用户画像的数据，也不会出售、出租你的个人信息。</p>
+  <p>为了从 CDN 加载曲库目录与音频，应用会向 CDN 发送随机生成的安装 UUID 以及常规网络请求信息（IP 地址、请求时间、请求文件等，见第 5 节）；除此之外，应用不会收集或上传你的个人数据。</p>
+
+  <h2>3. 仅保存在你设备上的信息</h2>
+  <p>为了让你下次打开时还能接着用，本应用会在设备本地保存以下内容（应用私有存储，其他应用无法读取）：</p>
+  <table>
+    <tr><th>内容</th><td>说明</td></tr>
+    <tr><th>解锁状态</th><td>记录你是否已通过 Google Play 完成一次性购买，用于离线时判断能否完整播放；联网后会通过 Google Play 重新核对。</td></tr>
+    <tr><th>试听记录</th><td>记录哪些曲目已经使用过 60 秒试听，避免重复出现试听。</td></tr>
+    <tr><th>收藏与最近播放</th><td>记录你在应用内点收藏的曲目与最近播放过的曲目，用于“我的”页面展示。</td></tr>
+    <tr><th>定时关闭默认值</th><td>记录你在“我的”里选择的默认睡眠定时（关闭 / 15 / 30 / 45 / 60 分钟）。</td></tr>
+    <tr><th>启动计数与提示记录</th><td>记录应用冷启动次数与上一次自动弹出购买页时的计数，用于控制自动提示的频率（每三次冷启动至多一次，且只在你试听结束后出现）。</td></tr>
+    <tr><th>随机安装 UUID</th><td>首次启动时随机生成的 UUID（不是 ANDROID_ID、IMEI、MAC 等设备或硬件标识，也不是广告标识符），保存在应用私有 SharedPreferences（<code>man6miao_device</code>）中，用于向 CDN 换取短期播放令牌与基础防滥用；不绑定你的身份或购买权益，卸载重装后会生成新的 UUID（见第 5 节）。</td></tr>
+    <tr><th>曲库缓存</th><td>启动或恢复时从 CDN 拉取的曲库目录与致谢信息，成功且校验通过后缓存在应用私有目录（<code>catalog-cache.json</code>、<code>attributions-cache.json</code>）；拉取失败或内容无效时用于兜底。</td></tr>
+    <tr><th>音频缓存与离线下载</th><td>当前版本所有曲目都从 CDN 在线加载：播放过的音频会缓存到本机（播放缓存最多约 600 MB，自动淘汰旧内容，系统在存储不足时也可能清理）；你在应用内主动下载的整曲会保存在应用私有下载目录（同样最多约 600 MB）。离线时只能播放已经下载或已缓存到本机的曲目。</td></tr>
+  </table>
+  <p>除第 5 节所述向 CDN 发送随机安装 UUID 与网络请求信息外，以上信息不会上传到我们的服务器。你可以随时在系统设置中清除本应用的数据，或卸载本应用，来删除这些本地记录（包括随机安装 UUID、缓存与已下载曲目）。</p>
+
+  <h2>4. 购买与 Google Play</h2>
+  <p>本应用提供一次性买断的付费解锁（应用内商品 <code>unlock_full</code>），不提供订阅、自动续费或广告。购买通过 Google Play 结算系统完成：</p>
+  <ul>
+    <li>我们不会收到或保存你的银行卡号、支付账号等支付信息。</li>
+    <li>应用会从 Google Play 获取商品信息（如本地化价格）和购买状态（商品标识、购买凭证、是否已确认），用于展示价格、完成解锁以及在你换设备或重装后恢复购买。</li>
+    <li>Google Play 对购买信息的处理受 <a href="https://policies.google.com/privacy" rel="noopener">Google 隐私权政策</a> 与 <a href="https://play.google.com/about/play-terms/" rel="noopener">Google Play 服务条款</a> 约束。</li>
+  </ul>
+
+  <h2>5. 网络访问与音频来源</h2>
+  <p>本应用申请了网络访问权限，用途如下：</p>
+  <ul>
+    <li>连接 Google Play 结算服务，获取价格、完成购买、确认购买与恢复购买。</li>
+    <li>从我们的音频分发服务（CDN，当前域名为 <code>cdn.miduo.eu.org</code>）获取曲库目录、致谢信息与音频文件，并缓存到本机或下载供离线播放。</li>
+  </ul>
+
+  <p><b>曲库与音频来源。</b>当前版本的 30 首曲目（8 首免费曲目与 22 首付费曲目）全部由本应用从上述 CDN 在线加载，安装包内只内置一份初始曲库目录与致谢信息作为兜底，不内置音频文件。应用启动以及从后台恢复时，会向 <code>https://cdn.miduo.eu.org/man6miao/catalog.v2.json</code> 请求最新曲库目录，并请求致谢信息 <code>https://cdn.miduo.eu.org/man6miao/attributions.json</code>；如果请求失败或返回内容无效，则继续使用本机已缓存的目录，仍不可用时使用安装包内的初始目录。音频文件在播放时在线加载并缓存到本机；你也可以在应用内主动下载曲目，解锁后应用会按设置（默认仅 Wi-Fi）预取付费曲目。离线时只能播放已经下载或已缓存到本机的曲目，未缓存的曲目需要联网。</p>
+
+  <p><b>短期播放令牌与随机安装 UUID。</b>在向 CDN 请求音频文件之前，应用会先调用 CDN 的授权接口（<code>/man6miao/grant</code>）换取一个短期播放令牌（约 120 秒有效；应用内会缓存约 90 秒，过期或被拒绝时自动重新获取一次），用于防止音频链接被滥用。该授权请求以及随后的音频请求都会带上 <code>X-Man6Miao-Device</code> 请求头，其值是应用在首次启动时随机生成的 UUID（标准随机 UUID）。这个 UUID：</p>
+  <ul>
+    <li>仅用于换取短期播放令牌与基础的防滥用（例如限流）；</li>
+    <li>保存在本机应用私有存储的 SharedPreferences 文件 <code>man6miao_device</code> 中，应用更新后保持不变；</li>
+    <li>不是 ANDROID_ID、IMEI、MAC 等设备或硬件标识，也不是广告标识符；</li>
+    <li>不与你的身份、账号或购买权益绑定，卸载并重新安装应用后会生成新的 UUID；</li>
+    <li>不会用于识别你的个人身份、广告或用户画像。</li>
+  </ul>
+  <p>请求曲库目录与致谢信息属于公开文件，不携带该 UUID 请求头，但 CDN 仍会按其常规日志记录基础访问信息。</p>
+
+  <p><b>CDN 日志。</b>和任何通过 HTTPS 提供文件的服务一样，CDN 服务器的常规访问日志会看到：你的 IP 地址、请求时间、请求的文件（曲库目录、致谢信息或音频路径）、上面提到的随机安装 UUID（音频授权与音频请求会带上）以及基础的 HTTP 信息（如状态码、流量大小、User-Agent）。这些日志仅用于内容分发、安全与防滥用、故障排查，不会用于识别你的个人身份，不用于广告或用户画像，也不会出售或共享给第三方用于其自身目的。日志按服务器常规周期轮转并自动清理。</p>
+
+  <p>购买仍由 Google Play 处理，应用不接触你的支付信息；收藏、最近播放、试听记录、设置与下载/缓存内容只保存在本机（见第 3 节）。</p>
+
+  <h2>6. 权限说明</h2>
+  <ul>
+    <li><b>网络与网络状态</b>（INTERNET、ACCESS_NETWORK_STATE）：用于 Google Play 结算、拉取曲库目录与在线音频播放/下载。</li>
+    <li><b>前台服务与媒体播放</b>（FOREGROUND_SERVICE、FOREGROUND_SERVICE_MEDIA_PLAYBACK）：播放时在通知栏和锁屏提供媒体控制，保持后台播放稳定。</li>
+    <li><b>前台服务与数据同步</b>（FOREGROUND_SERVICE_DATA_SYNC）：下载离线曲目时显示下载进度通知，保证下载任务稳定完成。</li>
+    <li><b>唤醒锁</b>（WAKE_LOCK）：保证息屏后定时关闭与播放正常进行。</li>
+    <li><b>通知</b>（POST_NOTIFICATIONS，Android 13 及以上）：用于展示媒体播放控制通知与下载进度通知；播放通知仅在首次开始播放时请求，你可以拒绝或随时在系统设置中关闭。</li>
+    <li><b>Google Play 结算</b>（com.android.vending.BILLING）：用于一次性解锁与恢复购买。</li>
+  </ul>
+
+  <h2>7. 第三方组件</h2>
+  <p>本应用使用的开源组件包括 Kotlin、Jetpack Compose / AndroidX、AndroidX Media3（ExoPlayer、MediaSession）、AndroidX WorkManager 与 Google Play Billing Library。它们用于界面显示、音频播放、媒体会话、后台下载和购买流程，不包含第三方广告或统计分析功能。音频分发由我们的音频 CDN 提供（当前域名 <code>cdn.miduo.eu.org</code>，作为我们的服务提供方按我们的指示处理第 5 节所述请求与日志）。Google Play Billing Library 会与 Google Play 商店应用通信以完成购买，相关处理适用 Google 的隐私政策。</p>
+
+  <h2>8. 未成年人</h2>
+  <p>本应用面向一般用户，不专门面向儿童设计，也不会有意收集儿童的个人信息。本应用没有面向儿童的账号或资料功能，也不要求提供姓名、联系方式等个人身份信息。</p>
+
+  <h2>9. 数据安全与保留</h2>
+  <p>本应用不设有收集个人资料的账号服务器，因此我们不保留你的账号或个人资料。设备本地保存的信息（包括随机安装 UUID、曲库缓存、播放缓存与已下载曲目）受 Android 应用沙箱保护；清除应用数据或卸载应用会删除这些本地信息，卸载重装后会生成新的随机安装 UUID。音频 CDN 的常规访问日志按服务器常规周期轮转并自动清理，仅用于内容分发、安全防滥用与故障排查（见第 5 节）。在线曲库目录与音频请求均使用 HTTPS 加密传输。</p>
+
+  <h2>10. 你的选择</h2>
+  <ul>
+    <li>清除应用数据或卸载应用：删除设备上保存的全部本地信息（包括随机安装 UUID、收藏、播放记录、缓存与已下载曲目）。</li>
+    <li>在 Google Play 中管理或退款购买。</li>
+    <li>在系统设置中关闭通知、撤销已授予的权限。</li>
+  </ul>
+
+  <h2>11. 政策更新</h2>
+  <p>如果本应用日后新增会影响信息处理的功能（例如可选的云同步或新的在线服务），我们会先更新本政策并在本页面公布新的生效日期。重大变更会在应用内或商店更新说明中提示。</p>
+
+  <h2>12. 联系我们</h2>
+  <div class="contact">
+    <p style="margin:0">开发者：MG Tech<br>邮箱：<a href="mailto:cn.lism@gmail.com">cn.lism@gmail.com</a></p>
+  </div>
+
+  <footer>
+    <span>© 2026 MG Tech · 慢六秒 Slow Six</span>
+    <a href="privacy-en.html" hreflang="en">English version</a>
+  </footer>
+</main>
+</body>
+</html>
